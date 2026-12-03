@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CesayMussoVege – Fresh Vegetables, Wellingara</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--g1:#0d2a17;--g2:#14401f;--y:#e8d44d;--y2:#f6ecA0;--card:rgba(255,255,255,.08);--tx:#f4f7ea;--mut:#c4d3b4;--acc:#f2c230;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Trebuchet MS",serif;color:var(--tx);background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 45%,#3b5a1c 75%,#b5a93a 120%) fixed;min-height:100vh}
+h1,h2,h3{margin:0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;position:sticky;top:0;background:rgba(13,42,23,.85);backdrop-filter:blur(8px);z-index:5}
+nav b{color:var(--acc)}nav a{color:var(--tx);text-decoration:none;margin-left:16px;font-family:system-ui,sans-serif;font-size:14px}
+.hero{text-align:center;padding:48px 5vw 30px}
+.hero small{font-family:system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-size:clamp(2.6rem,12vw,8rem);line-height:1;margin:10px 0;background:linear-gradient(90deg,#fff6b0,#f2c230 50%,#9fd36a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;letter-spacing:-.02em}
+.hero p{max-width:560px;margin:0 auto 20px;color:var(--mut);font-family:system-ui,sans-serif}
+.basket{width:min(340px,80vw);margin:10px auto}
+.btn{display:inline-block;background:var(--acc);color:#1a2a0a;border:0;padding:12px 24px;border-radius:30px;font-weight:700;font-size:15px;cursor:pointer;font-family:system-ui,sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--mut)}
+section{padding:36px 5vw;max-width:1100px;margin:auto}
+section h2{font-size:2rem;margin-bottom:6px}
+.sub{color:var(--mut);font-family:system-ui,sans-serif;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;text-align:center}
+.card .e{font-size:48px}.card h3{font-size:1.05rem;margin:6px 0 2px}
+.card .p{color:var(--acc);font-family:system-ui,sans-serif;font-size:14px;margin-bottom:10px}
+.qty{display:flex;justify-content:center;align-items:center;gap:10px;font-family:system-ui,sans-serif}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--acc);font-size:18px;font-weight:700;cursor:pointer}
+.panel{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;font-family:system-ui,sans-serif}
+label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mut)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--tx);font-size:15px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:6px}
+.pay label{margin:0;cursor:pointer;color:var(--tx)}
+.pay input{display:none}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid rgba(255,255,255,.15);font-size:13px;text-align:center}
+.pay input:checked+.opt{border-color:var(--acc);background:rgba(242,194,48,.14)}
+.logo{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px;letter-spacing:.02em}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;margin:14px 0;color:var(--acc)}
+#qrbox{display:none;text-align:center;margin-top:16px;background:rgba(0,0,0,.2);border-radius:16px;padding:16px}
+#qr{display:inline-block;background:#fff;padding:10px;border-radius:12px;margin:8px 0}
+#done{display:none;text-align:center}
+.code{font-size:3rem;letter-spacing:.3em;font-weight:900;color:var(--acc);background:rgba(0,0,0,.3);border-radius:16px;padding:12px 8px 12px 20px;display:inline-block;margin:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+footer{text-align:center;padding:30px;color:var(--mut);font-family:system-ui,sans-serif;font-size:13px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+</style></head><body>
+<nav><b>🥬 CesayMussoVege</b><div><a href="#shop">Shop</a><a href="#order">Pay</a><a href="#verify">Delivery</a></div></nav>
+
+<header class="hero">
+<small>Wellingara Market · Freelance · Fresh daily</small>
+<h1>CesayMussoVege</h1>
+<svg class="basket" viewBox="0 0 340 250" aria-label="Basket of vegetables">
+ <ellipse cx="170" cy="232" rx="120" ry="12" fill="#000" opacity=".25"/>
+ <!-- veg -->
+ <ellipse cx="105" cy="105" rx="38" ry="34" fill="#d9372b"/><path d="M95 74q10-14 24 0q-12-3-24 0z" fill="#3f8f2e"/>
+ <path d="M190 40q40 20 24 80q-30 10-50-30q-6-36 26-50z" fill="#ef8d1b"/><path d="M205 38l8-22M213 40l16-18" stroke="#4aa13a" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="250" cy="100" rx="30" ry="38" fill="#7a3d8f"/><path d="M240 66q10-14 22 0z" fill="#3f8f2e"/>
+ <path d="M140 60q30-40 60 0q10 35-30 45q-40-8-30-45z" fill="#7cc243"/><path d="M170 28q4 30 0 70" stroke="#5ba22f" stroke-width="4" fill="none"/>
+ <circle cx="150" cy="118" r="26" fill="#e8d44d"/>
+ <!-- basket -->
+ <path d="M50 120h240l-24 100q-4 14-18 14H92q-14 0-18-14z" fill="#b9792f"/>
+ <g stroke="#7d4a16" stroke-width="5" fill="none"><path d="M58 150h224M66 178h208M76 206h188"/><path d="M110 122l8 112M170 122v112M230 122l-8 112"/></g>
+ <rect x="42" y="112" width="256" height="16" rx="8" fill="#d79a4c"/>
+</svg>
+<p>Straight from the stalls of Wellingara to your door. Order online, pay with mobile money, a bank QR, or cash on delivery.</p>
+<a class="btn" href="#shop">Shop Vegetables</a>
+</header>
+
+<section id="shop"><h2>Today’s Vegetables</h2><p class="sub">Prices in Dalasi (D) · fresh from the market this morning</p><div class="grid" id="grid"></div></section>
+
+<section id="order"><h2>Checkout</h2><p class="sub">Choose how you want to pay.</p>
+<div class="two">
+<div class="panel" id="form">
+ <h3>Your details</h3>
+ <label>Full name</label><input id="nm" placeholder="e.g. Fatou Jallow">
+ <label>Phone number</label><input id="ph" type="tel" placeholder="e.g. 7012345">
+ <label>Delivery address</label><input id="ad" placeholder="Street / landmark">
+ <label>Payment method</label>
+ <div class="pay">
+  <label><input type="radio" name="pm" value="Cash on Delivery" checked><span class="opt"><span class="logo" style="background:#3b7d2c">💵</span>Cash on delivery</span></label>
+  <label><input type="radio" name="pm" value="Wave"><span class="opt"><span class="logo" style="background:#1ec6f3">WAVE</span>Wave</span></label>
+  <label><input type="radio" name="pm" value="APS"><span class="opt"><span class="logo" style="background:#e0452b">APS</span>APS</span></label>
+  <label><input type="radio" name="pm" value="Yonna"><span class="opt"><span class="logo" style="background:#7a35b8">YOONA</span>Yoona</span></label>
+  <label><input type="radio" name="pm" value="Bank QR"><span class="opt"><span class="logo" style="background:#1d4f91">🏦</span>Bank QR</span></label>
+ </div>
+ <div id="qrbox"><div id="pmname" style="font-weight:700"></div><div id="qr"></div><div class="note">Scan with your bank or wallet app, pay the total, then press Place Order.</div></div>
+</div>
+<div class="panel">
+ <h3>Your basket</h3><div id="lines" class="note">Nothing yet — add vegetables above.</div>
+ <div class="total"><span>Total</span><b id="tot">D 0</b></div>
+ <button class="btn" style="width:100%" id="go">Place Order</button>
+ <div class="note" id="err" style="color:#ffb4a8"></div>
+ <div id="done"><h3>✅ Order placed!</h3><p>Your delivery code was sent to <b id="dph"></b>. Show it to the delivery man when he arrives.</p><div class="code" id="code"></div><div class="note" id="dinfo"></div></div>
+</div></div></section>
+
+<section id="verify"><h2>Delivery Check</h2><p class="sub">For the delivery man: enter the customer’s code to confirm the handover.</p>
+<div class="panel" style="max-width:420px"><label>Customer code</label><input id="vc" inputmode="numeric" maxlength="6" placeholder="6-digit code"><br><br><button class="btn" id="vb">Verify</button><div id="vr" style="margin-top:12px;font-weight:700"></div></div></section>
+
+<footer>© CesayMussoVege · Wellingara Market, The Gambia · Freelance fresh produce<br>Wave, APS and Yoona are trademarks of their owners.</footer>
+
+<script>
+const P=[["🍅","Tomatoes",40],["🧅","Onions",35],["🌶️","Scotch bonnet",60],["🥬","Cabbage",50],["🍆","Eggplant",45],["🥕","Carrots",40],["🥒","Cucumber",30],["🥔","Sweet potato",35]];
+const cart={};let issued=null;
+const $=id=>document.getElementById(id);
+$("grid").innerHTML=P.map((p,i)=>`<div class="card"><div class="e">${p[0]}</div><h3>${p[1]}</h3><div class="p">D ${p[2]} / bunch</div><div class="qty"><button onclick="ch(${i},-1)">−</button><b id="q${i}">0</b><button onclick="ch(${i},1)">+</button></div></div>`).join("");
+function ch(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);$("q"+i).textContent=cart[i];draw()}
+function total(){return P.reduce((s,p,i)=>s+p[2]*(cart[i]||0),0)}
+function draw(){const L=P.map((p,i)=>cart[i]?`<div style="display:flex;justify-content:space-between;margin:4px 0"><span>${p[0]} ${p[1]} × ${cart[i]}</span><span>D ${p[2]*cart[i]}</span></div>`:"").join("");
+ $("lines").innerHTML=L||"Nothing yet — add vegetables above.";$("tot").textContent="D "+total();qr()}
+function pm(){return document.querySelector('input[name=pm]:checked').value}
+function qr(){const m=pm(),b=$("qrbox");if(m==="Cash on Delivery"){b.style.display="none";return}
+ b.style.display="block";$("pmname").textContent="Pay with "+m;$("qr").innerHTML="";
+ new QRCode($("qr"),{text:`CesayMussoVege|${m}|D${total()}|ref-${Date.now().toString().slice(-6)}`,width:160,height:160})}
+document.querySelectorAll('input[name=pm]').forEach(r=>r.onchange=qr);
+$("go").onclick=()=>{const e=$("err");e.textContent="";
+ if(!total())return e.textContent="Please add at least one vegetable.";
+ if(!$("nm").value.trim()||!$("ph").value.trim()||!$("ad").value.trim())return e.textContent="Please fill in your name, phone and address.";
+ issued=String(Math.floor(100000+Math.random()*900000));
+ $("code").textContent=issued;$("dph").textContent=$("ph").value;
+ $("dinfo").textContent=`${pm()} · Total D ${total()} · Deliver to ${$("ad").value}`;
+ $("done").style.display="block";$("go").style.display="none";$("done").scrollIntoView({behavior:"smooth"})};
+$("vb").onclick=()=>{const r=$("vr"),v=$("vc").value.trim();
+ if(!issued){r.style.color="#ffd27a";r.textContent="No active order yet.";return}
+ if(v===issued){r.style.color="#9fe870";r.textContent="✅ Code correct — hand over the order.";}
+ else{r.style.color="#ffb4a8";r.textContent="❌ Wrong code. Do not hand over.";}};
+</script></body></html>
